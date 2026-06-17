@@ -8,7 +8,7 @@
 
 The Tactical Verdict Engine is an automated tactical reasoning system built entirely to the **Stats Perform (Opta) MA3 feed specification**. It converts coordinate-level match event data into dynamic two-team tactical verdicts, detecting five key tactical patterns per match.
 
-This project demonstrates direct compatibility with Opta's MA3 event feed structure — including event type IDs, the 100×100 coordinate system, and qualifier mappings — and is designed to accept a live Opta feed with zero pipeline changes.
+This project demonstrates direct compatibility with Opta's MA3 event feed structure, including event type IDs, the 100×100 coordinate system, and qualifier mappings, and is designed to accept a live Opta feed with zero pipeline changes.
 
 ---
 
@@ -20,14 +20,14 @@ StatsBomb Open Data  ──►  schema_mapper.py  ──►  Opta MA3 Format  �
                              + event ID mapping)        coordinate space)       dynamic verdicts)
 ```
 
-The schema mapper converts StatsBomb open data into Opta's format purely for demonstration purposes. The tactical engine itself is written entirely in Opta's language — event type IDs, coordinate space, and qualifier structure. Plugging in a live Opta MA3 feed requires only replacing the data source.
+The schema mapper converts StatsBomb open data into Opta's format purely for demonstration purposes. The tactical engine itself is written entirely in Opta's language: event type IDs, coordinate space, and qualifier structure. Plugging in a live Opta MA3 feed requires only replacing the data source.
 
 ---
 
 ## Five Tactical Detectors
 
 ### 1. False High Line Detector
-Identifies teams with a dangerously high defensive line combined with insufficient pressing intensity — the structural vulnerability no single metric can detect alone.
+Identifies teams with a dangerously high defensive line combined with insufficient pressing intensity, the structural vulnerability no single metric can detect alone.
 
 - **Defensive line**: P15 of outfield defensive event x-coordinates (GK excluded)
 - **Pressing intensity**: PPDA (Opta passes per defensive action)
@@ -43,21 +43,21 @@ Measures the change in progressive pass volume between first and second half, id
 - **Also measures**: Defensive line height shift between halves
 
 ### 3. Press Bypass Detector
-Goes beyond PPDA to measure whether the press was actually being beaten — and how much ground was gained each time it was.
+Goes beyond PPDA to measure whether the press was actually being beaten, and how much ground was gained each time it was.
 
 - **Press break definition**: Completed pass under Opta qualifier 72 (Under Pressure) where Euclidean gain > 12.5u
 - **Metrics**: total passes under pressure, exit count, exit rate %, average gain per exit
 - **Opta qualifier used**: Qualifier 72 (Under Pressure flag on pass events)
 
 ### 4. Clinical Efficiency Detector
-Separates progressive pass volume from danger — measuring how many passes actually arrived in a genuine threat position.
+Separates progressive pass volume from danger, measuring how many passes actually arrived in a genuine threat position.
 
 - **Danger corridor (Opta 100×100)**: x ∈ [73.3, 100], y ∈ [22.5, 77.5]
 - **Clinical efficiency**: danger arrivals / total progressive passes
 - **Verdict branches**: High (≥35%), Moderate (20-35%), Low (<20%)
 
 ### 5. Progress Trap Detector
-Identifies exactly where a team's forward passes are dying — and why.
+Identifies exactly where a team's forward passes are dying, and why.
 
 - **Stall zones**: Defensive Third (x<33), Middle Third (33-67), Final Third (x>67)
 - **Block depth**: P15 of opponent outfield defensive events (GK excluded)
@@ -102,7 +102,7 @@ All thresholds calibrated against 2022 FIFA World Cup data and converted to Opta
 
 ```
 ══════════════════════════════════════════════════════════
-  TACTICAL VERDICT ENGINE — MATCH REPORT
+  TACTICAL VERDICT ENGINE: MATCH REPORT
   Argentina vs France (FIFA World Cup 2022 Final)
 ══════════════════════════════════════════════════════════
 
@@ -150,7 +150,7 @@ All thresholds calibrated against 2022 FIFA World Cup data and converted to Opta
 
 ## Relation to Sideline AI
 
-This engine is the analytical backbone of [Sideline AI](https://sideline-engine.vercel.app) — a fully deployed tactical reasoning platform covering 147 matches across three international tournaments. The Tactical Verdict Engine is the standalone, Opta-native version of the same methodology, built specifically to demonstrate compatibility with Stats Perform's data infrastructure.
+This engine is the analytical backbone of [Sideline AI](https://sideline-engine.vercel.app), a fully deployed tactical reasoning platform covering 147 matches across three international tournaments. The Tactical Verdict Engine is the standalone, Opta-native version of the same methodology, built specifically to demonstrate compatibility with Stats Perform's data infrastructure.
 
 ---
 
